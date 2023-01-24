@@ -1,0 +1,6 @@
+- Was ist das Ziel?
+- In welcher relation steht es zu welchem Projektziel?
+- Warum ist das Ziel wichtig?
+- Was ist das Ergebnis? Woran erkenne ich, ob das Ziel erreicht wurde? 
+- Wer sind die Beteiligten? In welchem Verhältnis? 
+- Link zum Meilenstein
