@@ -26,7 +26,7 @@ Im Spiel soll gekämpft, gelootet und gestorben werden.  
 
 ## Wie wird Evaluiert
 
-Die Evaluierung der einzelnen Features findet direkt nach der Implementierung der jeweiligen Features statt. Dabei soll neben der Funktionalität auch der „Spaßfaktor“ beobachtet werden.
+Die Evaluierung der einzelnen Features findet direkt nach der Implementierung der jeweiligen Features statt. Dabei soll neben der Funktionalität auch der „Spaßfaktor“ beobachtet werden (TODO: wie soll das genau gemacht werden?).
 
 Eine extra Evaluierungsphase für das fertige Spiel ist **nicht** geplant. 
 
