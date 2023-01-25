@@ -1,7 +1,3 @@
-Ziel: Dungeon Spiel
-
-
-
 ## Was ist das Ziel?
 
 Ziel ist es, ein eigenständiges (ohne DSL-Input)  Dungeon Spiel mit verschiedenen Feature (vgl. Shattered Pixel Dungeon) zu implementieren. Es soll genug Content (Monster, Items, Fallen etc.) produziert werden, um abwechslungsreiche Spieldurchläufe zu gewährleisten. 
