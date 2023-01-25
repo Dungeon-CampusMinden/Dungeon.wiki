@@ -1,6 +1,7 @@
 ## Was ist das Ziel? 
 
 Ziel ist es, das System so zu erweitern, dass komplexere Aufgabenstellungen im Spiel integriert werden können und die Studierenden die Aufgaben durch Aktionen im Spiel lösen können.
+
 *Komplexere Aufgabenstellungen* bezeichnen die Form von Aufgabenstellung, welche über die *einfachen* Aufgabenformen wie Single Choice, Multiple Choice und Freitext-Aufgaben hinaus gehen.
 
 
