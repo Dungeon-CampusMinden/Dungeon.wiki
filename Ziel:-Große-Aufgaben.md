@@ -58,7 +58,7 @@ Das Konzept soll von den WiMis erstellt werden. 
 
 Die Umsetzung soll von den WiMis mit Unterstützung der SHKs umgesetzt werden (60/40)
 
-Externe Beratung soll allen Projektteil nehmenden in Bezug auf Gamification schulen. 
+Eine externe Beratung soll alle Projektteilnehmenden in Bezug auf Gamification schulen. 
 
 Die konkreten Aufgaben sollen zusammen mit den Lehrenden konzeptioniert und in der DSL formuliert werden
 
