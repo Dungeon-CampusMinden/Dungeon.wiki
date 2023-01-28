@@ -86,6 +86,10 @@ game_ojbect my_obj {
 }
 ```
 
+## Laden von Datentypen
+
+Der mit `TypeBuilder::createTypeFromClass` erzeugte Datentyp muss in die DSL Pipeline integriert werden (TODO: Verweis auf Überblickskapitel)
+
 ## Weitere Annotationen
 
 Weitere Annotationen mit speziellerem Anwendungsfall:
