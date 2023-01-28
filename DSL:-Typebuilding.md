@@ -18,10 +18,60 @@ Diese Form der Entitätsdefinition erfordert eine Repräsentation der Komponente
 
 TODO: Diagram, das zeigt, wie Java-Klasse und DSL-Datentyp zusammenhängen
 
-- Eine Möglichkeit wäre hier gewesen, da eine riesige switch-case Anweisung zu bauen, die abhängig vom Datentypen einer Variable immer eine neue Instanz erstellt, das wäre allerdings mit sehr viel (Wartungs-)Aufwand verbunden gewesen
-- Das wird aber durch TypeBuilder automatisiert und kann über Annotations konfiguriert werden
+Um die DSL Typen, die auf diese Weise benötigt werden, nicht manuell implementieren zu müssen, übernimmt der `TypeBuiler` diese Aufgabe automatisch.
+Hierzu wird ein Annotation-basierter Ansatz verfolgt.
 
 # Beispiel(e) aus User-Sicht
+
+Die wesentlichen Annotationen sind:
+- `DSLType`: Markierung für die Java-Klasse / den Java-Record, für den ein DSL Typ erzeugt werden soll
+- `DSLTypeMember`: Markierung für die Member der Java-Klasse / des Java-Records, welche in dem DSL Typ enthalten sein sollen
+
+Eine Java-Klasse, für die ein DSL Typ generiert werden soll, könnte so aussehen:
+
+```java
+@DSLType
+public class ComponentClass {
+    @DSLTypeMember int member1;
+    @DSLTypeMember String member2;
+    @DSLTypeMember float member3;
+    int member4;
+}
+```
+
+Aus dieser Klasse kann mit der Methode `TypeBuilder::createTypeFromClass` ein DSL Typ erzeugt werden:
+
+```java
+TypeBuilder tp = new TypeBuilder();
+AggregateType dslType = tp.createTypeFromClass(Scope.NULL, ComponentClass.class);
+```
+
+Der `dslType` enthält drei Symbole, welche `member1`, `member2` und `member3` representieren, die in `ComponentClass` markiert sind.
+Die Datentypen sind `BuiltInType.intType`, `BuiltInType.stringType` und `BuiltInType.floatType` respektive.
+Der so erzeugte Datentyp kann (nachdem er über ein `IEnvironment` geladen wurde, siehe folgendes Kapitel (TODO)) wie folgt in einer Entitätsdefinition verwendet werden:
+
+``` 
+game_ojbect my_obj {
+    component_class {
+        member1: 42,
+        member3: 3.14,
+        member2: "Hello, World!"
+    }
+}
+```
+
+## Typ- und Membernamen
+
+- TODO
+
+## Weitere Annotationen
+
+Weitere Annotationen mit speziellerem Anwendungsfall:
+- `DSLContextPush`, siehe Instantiierung (TODO)
+- `DSLContextMember`, siehe Instantiierung (TODO)
+- `DSLTypeAdapter`, siehe Typeadaptierung (TODO)
+
+## TODO
 
 - wie werden die einzelnen Annotations verwendet und wie sieht das Ergebnis in der DSL aus?
 - welche Einschränkungen gibt es
