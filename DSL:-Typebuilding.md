@@ -62,7 +62,29 @@ game_ojbect my_obj {
 
 ## Typ- und Membernamen
 
-- TODO
+Standardmäßig konvertiert der `TypeBuilder` die Namen der Java-Klassen in [snake case](https://en.wikipedia.org//wiki/Snake_case), um ein zu den restlichen DSL Keywords konsistentes Namensschema zu verfolgen. Alternativ akzeptieren `DSLType` und `DSLTypeMember` einen `name`-Parameter, der dieses Standardverhalten überschreibt. Für die oben bereits genutzte `ComponentClass` könnte dies entsprechend verwendet werden:
+
+```java
+@DSLType(name="my_component")
+public class ComponentClass {
+    @DSLTypeMember int member1;
+    @DSLTypeMember(name="my_member") String member2;
+    @DSLTypeMember float member3;
+    int member4;
+}
+```
+
+Der entsprechende Komponententyp könnte wie folgt in einer Entitätsdefinition verwendet werden:
+
+```
+game_ojbect my_obj {
+    my_component {
+        member1: 42,
+        member3: 3.14,
+        my_member: "Hello, World!"
+    }
+}
+```
 
 ## Weitere Annotationen
 
