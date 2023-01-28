@@ -1,9 +1,9 @@
 # Was bedeutet Typebuilding im Kontext der DSL?
 
 Das Dungeon Framework verwendet einen komponentenbasierten Ansatz (vgl. [ECS](https://github.com/Programmiermethoden/Dungeon/wiki/ECS)), um Entitäten im
-Level zu definieren. Die DSL ermöglicht das Definieren von Enitäten in textueller Form (TODO: hier dann Verweis auf DSL-Konzept-Wiki-Seite), indem für einen Entitätstypen festgelegt wird, welche Komponenten in ihm enthalten sein sollen. Hierbei können die Member des Komonenten konfiguriert werden. 
+Level zu definieren. Die DSL ermöglicht das Definieren von Enitäten in textueller Form (TODO: hier dann Verweis auf DSL-Konzept-Wiki-Seite), indem für einen Entitätstypen festgelegt wird, welche Komponenten in ihm enthalten sein sollen. Hierbei können die Member der Komponenten konfiguriert werden. 
 
-Ein Beispiel für einen Entitytypen names `my_object`, der ein `PositionComponent` und ein `AnimationComponent` hat, könnte so aussehen:
+Ein Beispiel für einen Entitätstypen names `my_object`, der ein `PositionComponent` und ein `AnimationComponent` hat, könnte so aussehen:
 
 ```
 game_object my_object {
@@ -14,7 +14,7 @@ game_object my_object {
 }
 ```
 
-Diese Form der Entitätsdefinition erfordert eine Repräsentation der Komponententypen (welche als Java-Klassen im ECS definiert sind) im DSL Typsystem und eine Verbindung des DSL Typen mit der Java-Klasse, dessen DSL-Equivalent er ist.
+Diese Form der Entitätsdefinition erfordert eine Repräsentation der Komponententypen (welche als Java-Klassen / Java-Records im ECS definiert sind) im DSL Typsystem und eine Verbindung des DSL Typen mit der Java-Klasse, dessen DSL-Equivalent er ist.
 
 TODO: Diagram, das zeigt, wie Java-Klasse und DSL-Datentyp zusammenhängen
 
