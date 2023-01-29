@@ -88,7 +88,41 @@ game_ojbect my_obj {
 
 ## Laden von Datentypen
 
-Der mit `TypeBuilder::createTypeFromClass` erzeugte Datentyp muss in die DSL Pipeline integriert werden (TODO: Verweis auf Überblickskapitel)
+Der mit `TypeBuilder::createTypeFromClass` erzeugte Datentyp muss in die DSL Pipeline integriert werden (TODO: Verweis auf Überblickskapitel).
+Hierzu muss der DSL Typ über ein `IEnvironment` Objekt geladen werden. Die Standard `IEnvironment`-Implementierung ist das `GameEnvironment`, welches 
+bereits alle BuiltIn-Datentypen enthält.
+
+```java
+// DSL Datentyp erzeugen
+TypeBuilder tp = new TypeBuilder();
+AggregateType dslType = tp.createTypeFromClass(Scope.NULL, ComponentClass.class);
+
+// DSL Datentyp ins GameEnvironment laden
+var env = new GameEnvironment();
+env.loadTypes(new IType[] {dslType});
+
+// Vorbereiten des SymbolTableParsers für die semantische Analyse, indem 
+// das modifiziertei GameEnvironment geladen wird
+SymbolTableParser symbolTableParser = new SymbolTableParser();
+symbolTableParser.setup(env);
+
+/*
+ *  Parsing und AST Erzeugung aus einem DSL Programm (hier ausgelassen)
+ */
+
+// Ausführung der semantischen Analyse; die semantischen Informationen werden im 
+// `IEnvironment` gespeichert, mit dem der `SymbolTableParsers` per `setup`-Methode
+// vorbereitet wurde
+symbolTableParser.walk(ast);
+
+// Initialisierung der Laufzeitumgebung des DSLInterpreters mit dem `IEnvironment`,
+// welches nun die semantischen Informationen des Programms enthält 
+DSLInterpreter interpreter = new DSLInterpreter();
+interpreter.initializeRuntime(env);
+
+// Interpretation des DSL Programms
+var questConfig = interpreter.generateQuestConfig(ast);
+```
 
 ## Weitere Annotationen
 
