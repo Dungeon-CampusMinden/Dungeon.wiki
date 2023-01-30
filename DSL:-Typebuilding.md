@@ -124,6 +124,25 @@ interpreter.initializeRuntime(env);
 var questConfig = interpreter.generateQuestConfig(ast);
 ```
 
+## Einschränkungen
+
+Mit dem oben beschriebenen Mechanismus können DSL Datentypen aus Java-Klassen und Java-Records erstellt werden. Für beide Anwendungsfälle sind folgende Einschränkungen zu beachten:
+
+### Einschränkungen Java-Klasse
+
+Eine Java-Klasse, die mit `@DSLType` markiert wird, muss folgende Kriterien erfüllen:
+- sie muss über einen Default-Konstruktor ohne Parameter verfügen
+- falls sie über keinen Default-Konstruktor verfügt, muss sie über einen Konstruktor verfügen, dessen Parameter alle mit `@DSLContextMember` (TODO: siehe Instanziierungs-Kapitel) markiert sind
+
+Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der Klasse anlegen. Für weitere Details siehe (TODO: TypeInstanziierungs-Kapitel).
+
+### Einschränkungen Java-Record
+
+Ein Java-Record, der mit `DSLType` markiert ist, muss folgende Kriterien erfüllen:
+- alle Member des Records müssen mit `DSLTypeMember` markiert sein
+
+Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der des Records anlegen. Für weitere Details siehe (TODO: TypeInstanziierungs-Kapitel). 
+
 ## Weitere Annotationen
 
 Weitere Annotationen mit speziellerem Anwendungsfall:
@@ -131,10 +150,6 @@ Weitere Annotationen mit speziellerem Anwendungsfall:
 - `DSLContextMember`, siehe Instantiierung (TODO)
 - `DSLTypeAdapter`, siehe Typeadaptierung (TODO)
 
-## TODO
-
-- wie werden die einzelnen Annotations verwendet und wie sieht das Ergebnis in der DSL aus?
-- welche Einschränkungen gibt es
 
 # Implementierung
 
