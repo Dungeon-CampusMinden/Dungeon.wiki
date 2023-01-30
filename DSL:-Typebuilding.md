@@ -150,14 +150,20 @@ Weitere Annotationen mit speziellerem Anwendungsfall:
 - `DSLContextMember`, siehe Instantiierung (TODO)
 - `DSLTypeAdapter`, siehe Typeadaptierung (TODO)
 
+# Typadaptierung
+
+- wie werden 'externe' Datentypen (die nicht direkt als DSL Typ eingebunden werden können) in der DSL zugänglich gemacht
 
 # Implementierung
-
-## Beteiligte Klassen
 
 - welche Klassen sind beteiligit und in welcher Relation stehen sie zueinander
 - welche Funktion übernehmen die Klassen (das am besten sequentiell, also irgendwie an dem normalen Ablauf der Operationen ausgerichtet, beschreiben)
 
-## Typadaptierung
+Klassen:
+- TypeBuilder
+- GameEnvironment bzw. IEnvironment
+- TypeInstantiator
+- AggregateType
+- AdaptedType
+- AggregateTypeAdapter
 
-- wie werden 'externe' Datentypen (die nicht direkt als DSL Typ eingebunden werden können) in der DSL zugänglich gemacht
