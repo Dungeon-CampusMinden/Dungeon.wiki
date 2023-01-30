@@ -89,8 +89,8 @@ game_ojbect my_obj {
 ## Laden von Datentypen
 
 Der mit `TypeBuilder::createTypeFromClass` erzeugte Datentyp muss in die DSL Pipeline integriert werden (TODO: Verweis auf Überblickskapitel).
-Hierzu muss der DSL Typ über ein `IEnvironment` Objekt geladen werden. Die Standard `IEnvironment`-Implementierung ist das `GameEnvironment`, welches 
-bereits alle BuiltIn-Datentypen enthält.
+Hierzu muss der DSL Typ über ein `IEnvironment` Objekt geladen werden. Die Standard `IEnvironment`-Implementierung ist das `GameEnvironment` ([GameEnvironment.java](https://github.com/Programmiermethoden/Dungeon/blob/master/dsl/src/runtime/GameEnvironment.java)), welches 
+bereits alle BuiltIn-Datentypen und standardmäßig verfügbaren komplexeren Datentypen (Komponenten-Datentypen) enthält.
 
 ```java
 // DSL Datentyp erzeugen
