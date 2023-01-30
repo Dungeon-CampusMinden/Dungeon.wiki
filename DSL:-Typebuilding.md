@@ -154,17 +154,60 @@ Weitere Annotationen mit speziellerem Anwendungsfall:
 
 # Typadaptierung
 
-Einige Komponenten des ECS (bspw. `AnimationComponent`) verwenden Datentypen für mit `@DSLTypeMember` markierte Member, die nicht direkt mit `@DSLType` markiert werden können. Dies kann unterschiedliche Gründe haben (bspw., dass der betroffene Datentyp in einem externen Projekt definiert ist), die allerdings für diese Dokumentation keine weitere Relevanz haben.
+Einige Komponenten des ECS (bspw. `AnimationComponent`) verwenden Datentypen für mit `@DSLTypeMember` markierte Member, die nicht direkt mit `@DSLType` markiert werden können. Dies kann unterschiedliche Gründe haben (bspw., dass der betroffene Datentyp in einem externen Projekt definiert ist), die allerdings für diese Dokumentation keine weitere Relevanz haben. 
+
+Ein Beispiel ist im folgenden Snippet zu sehen. Hier verwendet `member2` einen Datentyp aus einer externen Bibliothek.
+```java
+import some.external.library.ExternalType;
+
+@DSLType
+public class Component {
+    @DSLTypeMember int member1;
+    @DSLTypeMember ExternalType member2;
+}
+```
 
 Um diese Member trotzdem über die DSL konfigurierbar zu machen, kann ihr Datentyp 'adaptiert' werden. Hierzu kann eine statische Methode mit `@DSLTypeAdapter` markiert werden. Dabei muss über den `t`-Parameter definiert werden, welcher Java-Datentyp über die Methode adaptiert werden soll.
 Beispiel:
 
 ```java
+public class ExternalTypeBuilder {
     @DSLTypeAdapter(t = ExternalType.class)
     public static ExternalType buildExternalType(String param) {
         return new ExternalType(param, otherParameter);
     }
+}
 ```
+
+Die Klasse, in der die so markierte Builder-Methode definiert ist, muss im `TypeBuilder` über die `registerTypeAdapter`-Methode registriert werden.
+
+```java
+TypeBuilder tb = new TypeBuilder();
+tb.registerTypeAdapter(ExternalTypeBuilder.class, Scope.NULL);
+```
+
+Für alle standardmäßig verfügbaren adaptierten Datentypen ist dies bereits im `GameEnvironment` ([GameEnvironment.java](https://github.com/Programmiermethoden/Dungeon/blob/master/dsl/src/runtime/GameEnvironment.java)) in der Methode `registerDefaultTypeAdapters` implementiert.
+
+Die Konfiguration von Membern mit adaptierten Datentypen unterscheidet zwischen zwei Fällen:
+1. die Builder-Methode benötigt nur einen Parameter
+2. die Builder-Methode benötigt mehr als einen Parameter
+
+#### 1. Builder-Methode mit einem Parameter 
+
+Für die Konfiguration des Members der Datentyp des Parameters der Builder-Methode verwendet. Für die oben definierte Methode `buildExternalType` ist das `String`. Die Konfiguration per DSL würde wie folgt aussehen:
+
+```
+game_object {
+    component {
+        member1: 42,
+        member2: "Parameter"
+    }
+}
+```
+
+#### 2. Builder-Methode mit mehr als einem Parameter
+
+TODO!
 
 # Implementierung
 
