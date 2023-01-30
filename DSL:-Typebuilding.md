@@ -133,6 +133,7 @@ Mit dem oben beschriebenen Mechanismus können DSL Datentypen aus Java-Klassen u
 Eine Java-Klasse, die mit `@DSLType` markiert wird, muss folgende Kriterien erfüllen:
 - sie muss über einen Default-Konstruktor ohne Parameter verfügen
 - falls sie über keinen Default-Konstruktor verfügt, muss sie über einen Konstruktor verfügen, dessen Parameter alle mit `@DSLContextMember` (TODO: siehe Instanziierungs-Kapitel) markiert sind
+- die Datentypen aller Member, die mit `@DSLTypeMember` markiert sind, müssen entweder Datentypen sein, die mit `@DSLType` markiert oder adaptiert sind, oder sich auf die `BuiltIn`-Datentypen zurückführen lassen (TODO: siehe Typsystem-Kapitel)
 
 Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der Klasse anlegen. Für weitere Details siehe (TODO: TypeInstanziierungs-Kapitel).
 
@@ -140,6 +141,7 @@ Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Ins
 
 Ein Java-Record, der mit `DSLType` markiert ist, muss folgende Kriterien erfüllen:
 - alle Member des Records müssen mit `DSLTypeMember` markiert sein
+- die Datentypen aller Member müssen entweder Datentypen sein, die mit `@DSLType` markiert oder adaptiert sind, oder sich auf die `BuiltIn`-Datentypen zurückführen lassen (TODO: siehe Typsystem-Kapitel)
 
 Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der des Records anlegen. Für weitere Details siehe (TODO: TypeInstanziierungs-Kapitel). 
 
@@ -152,7 +154,17 @@ Weitere Annotationen mit speziellerem Anwendungsfall:
 
 # Typadaptierung
 
-- wie werden 'externe' Datentypen (die nicht direkt als DSL Typ eingebunden werden können) in der DSL zugänglich gemacht
+Einige Komponenten des ECS (bspw. `AnimationComponent`) verwenden Datentypen für mit `@DSLTypeMember` markierte Member, die nicht direkt mit `@DSLType` markiert werden können. Dies kann unterschiedliche Gründe haben (bspw., dass der betroffene Datentyp in einem externen Projekt definiert ist), die allerdings für diese Dokumentation keine weitere Relevanz haben.
+
+Um diese Member trotzdem über die DSL konfigurierbar zu machen, kann ihr Datentyp 'adaptiert' werden. Hierzu kann eine statische Methode mit `@DSLTypeAdapter` markiert werden. Dabei muss über den `t`-Parameter definiert werden, welcher Java-Datentyp über die Methode adaptiert werden soll.
+Beispiel:
+
+```java
+    @DSLTypeAdapter(t = ExternalType.class)
+    public static ExternalType buildExternalType(String param) {
+        return new ExternalType(param, otherParameter);
+    }
+```
 
 # Implementierung
 
