@@ -197,7 +197,7 @@ Die Konfiguration von Membern mit adaptierten Datentypen unterscheidet zwischen 
 Für die Konfiguration des Members der Datentyp des Parameters der Builder-Methode verwendet. Für die oben definierte Methode `buildExternalType` ist das `String`. Die Konfiguration per DSL würde wie folgt aussehen:
 
 ```
-game_object {
+game_object my_obj {
     component {
         member1: 42,
         member2: "Parameter"
