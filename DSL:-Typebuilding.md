@@ -215,7 +215,8 @@ TODO!
 
 Der grobe Ablauf des Typebuildings, welches vom GameEnvironment für alle standardmäßig verfügbaren Datentypen ausgeführt wird, ist im folgenden Sequenzdiagramm abgebildet.
 
-![typebuilding](https://user-images.githubusercontent.com/37513253/215780908-588d3680-a4f8-4241-9a79-358d3c1d58fa.jpg)
+![typebuilding](https://user-images.githubusercontent.com/37513253/215782500-38c42422-470e-4ad0-9510-71012f8e7ee4.jpg)
+
 
 TODO:
 - Sequenzdiagramm für Typadaptierung
