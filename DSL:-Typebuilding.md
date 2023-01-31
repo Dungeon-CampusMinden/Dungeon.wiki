@@ -1,3 +1,5 @@
+
+
 # Was bedeutet Typebuilding im Kontext der DSL?
 
 Das Dungeon Framework verwendet einen komponentenbasierten Ansatz (vgl. [ECS](https://github.com/Programmiermethoden/Dungeon/wiki/ECS)), um Entitäten im
@@ -211,18 +213,10 @@ TODO!
 
 # Implementierung
 
-- welche Klassen sind beteiligit und in welcher Relation stehen sie zueinander
-- welche Funktion übernehmen die Klassen (das am besten sequentiell, also irgendwie an dem normalen Ablauf der Operationen ausgerichtet, beschreiben)
+Der grobe Ablauf des Typebuildings, welches vom GameEnvironment für alle standardmäßig verfügbaren Datentypen ausgeführt wird, ist im folgenden Sequenzdiagramm abgebildet.
 
-Klassen:
-- TypeBuilder
-- GameEnvironment bzw. IEnvironment
-- TypeInstantiator
-- AggregateType
-- AdaptedType
-- AggregateTypeAdapter
+![typebuilding](https://user-images.githubusercontent.com/37513253/215780908-588d3680-a4f8-4241-9a79-358d3c1d58fa.jpg)
 
-TODO: 
-- Sequenzdiagramm für normales TypeBuilding
+TODO:
 - Sequenzdiagramm für Typadaptierung
 
