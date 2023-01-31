@@ -222,3 +222,7 @@ Klassen:
 - AdaptedType
 - AggregateTypeAdapter
 
+TODO: 
+- Sequenzdiagramm für normales TypeBuilding
+- Sequenzdiagramm für Typadaptierung
+
