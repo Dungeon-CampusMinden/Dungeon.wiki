@@ -126,6 +126,12 @@ interpreter.initializeRuntime(env);
 var questConfig = interpreter.generateQuestConfig(ast);
 ```
 
+## TODO:
+
+Weitere Annotationen mit speziellerem Anwendungsfall:
+- `DSLContextPush`
+- `DSLContextMember`
+
 ## Einschränkungen
 
 Mit dem oben beschriebenen Mechanismus können DSL Datentypen aus Java-Klassen und Java-Records erstellt werden. Für beide Anwendungsfälle sind folgende Einschränkungen zu beachten:
@@ -146,13 +152,6 @@ Ein Java-Record, der mit `DSLType` markiert ist, muss folgende Kriterien erfüll
 - die Datentypen aller Member müssen entweder Datentypen sein, die mit `@DSLType` markiert oder adaptiert sind, oder sich auf die `BuiltIn`-Datentypen zurückführen lassen (siehe [Typsystem](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Typsystem))
 
 Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der des Records anlegen. Für weitere Details (siehe  [Typinstanziierung](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Interpretation-&-Laufzeit#typinstanziierung)). 
-
-## Weitere Annotationen
-
-Weitere Annotationen mit speziellerem Anwendungsfall:
-- `DSLContextPush`, siehe Instantiierung (TODO)
-- `DSLContextMember`, siehe Instantiierung (TODO)
-- `DSLTypeAdapter`, siehe Typeadaptierung (TODO)
 
 # Typadaptierung
 
