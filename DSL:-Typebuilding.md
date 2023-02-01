@@ -3,7 +3,7 @@
 # Was bedeutet Typebuilding im Kontext der DSL?
 
 Das Dungeon Framework verwendet einen komponentenbasierten Ansatz (vgl. [ECS](https://github.com/Programmiermethoden/Dungeon/wiki/ECS)), um Entitäten im
-Level zu definieren. Die DSL ermöglicht das Definieren von Enitäten in textueller Form (TODO: hier dann Verweis auf DSL-Konzept-Wiki-Seite), indem für einen Entitätstypen festgelegt wird, welche Komponenten in ihm enthalten sein sollen. Hierbei können die Member der Komponenten konfiguriert werden. 
+Level zu definieren. Die DSL ermöglicht das Definieren von Enitäten in textueller Form (vgl. hierfür [Entitätsdefinition](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Sprachkonzepte#entit%C3%A4tsdefinition)), indem für einen Entitätstypen festgelegt wird, welche Komponenten in ihm enthalten sein sollen. Hierbei können die Member der Komponenten konfiguriert werden. 
 
 Ein Beispiel für einen Entitätstypen names `my_object`, der ein `PositionComponent` und ein `AnimationComponent` hat, könnte so aussehen:
 
@@ -50,7 +50,7 @@ AggregateType dslType = tp.createTypeFromClass(Scope.NULL, ComponentClass.class)
 
 Der `dslType` enthält drei Symbole, welche `member1`, `member2` und `member3` representieren, die in `ComponentClass` markiert sind.
 Die Datentypen sind `BuiltInType.intType`, `BuiltInType.stringType` und `BuiltInType.floatType` respektive.
-Der so erzeugte Datentyp kann (nachdem er über ein `IEnvironment` geladen wurde, siehe folgendes Kapitel (TODO)) wie folgt in einer Entitätsdefinition verwendet werden:
+Der so erzeugte Datentyp kann (nachdem er über ein `IEnvironment` geladen wurde, siehe [Laden von Datentypen](https://github.com/Programmiermethoden/Dungeon/wiki/DSL%3A-Typebuilding/_edit#laden-von-datentypen)) wie folgt in einer Entitätsdefinition verwendet werden:
 
 ``` 
 game_ojbect my_obj {
@@ -90,7 +90,7 @@ game_ojbect my_obj {
 
 ## Laden von Datentypen
 
-Der mit `TypeBuilder::createTypeFromClass` erzeugte Datentyp muss in die DSL Pipeline integriert werden (TODO: Verweis auf Überblickskapitel).
+Der mit `TypeBuilder::createTypeFromClass` erzeugte Datentyp muss in die [DSL Pipeline](https://github.com/Programmiermethoden/Dungeon/wiki/DSL#dsl-pipeline) integriert werden.
 Hierzu muss der DSL Typ über ein `IEnvironment` Objekt geladen werden. Die Standard `IEnvironment`-Implementierung ist das `GameEnvironment` ([GameEnvironment.java](https://github.com/Programmiermethoden/Dungeon/blob/master/dsl/src/runtime/GameEnvironment.java)), welches 
 bereits alle BuiltIn-Datentypen und standardmäßig verfügbaren komplexeren Datentypen (Komponenten-Datentypen) enthält.
 
@@ -134,18 +134,18 @@ Mit dem oben beschriebenen Mechanismus können DSL Datentypen aus Java-Klassen u
 
 Eine Java-Klasse, die mit `@DSLType` markiert wird, muss folgende Kriterien erfüllen:
 - sie muss über einen Default-Konstruktor ohne Parameter verfügen
-- falls sie über keinen Default-Konstruktor verfügt, muss sie über einen Konstruktor verfügen, dessen Parameter alle mit `@DSLContextMember` (TODO: siehe Instanziierungs-Kapitel) markiert sind
-- die Datentypen aller Member, die mit `@DSLTypeMember` markiert sind, müssen entweder Datentypen sein, die mit `@DSLType` markiert oder adaptiert sind, oder sich auf die `BuiltIn`-Datentypen zurückführen lassen (TODO: siehe Typsystem-Kapitel)
+- falls sie über keinen Default-Konstruktor verfügt, muss sie über einen Konstruktor verfügen, dessen Parameter alle mit `@DSLContextMember` (siehe [Typinstanziierung](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Interpretation-&-Laufzeit#typinstanziierung)) markiert sind
+- die Datentypen aller Member, die mit `@DSLTypeMember` markiert sind, müssen entweder Datentypen sein, die mit `@DSLType` markiert oder adaptiert sind, oder sich auf die `BuiltIn`-Datentypen zurückführen lassen (siehe [Typsystem](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Typsystem))
 
-Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der Klasse anlegen. Für weitere Details siehe (TODO: TypeInstanziierungs-Kapitel).
+Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der Klasse anlegen. Für weitere Details siehe [Typinstanziierung](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Interpretation-&-Laufzeit#typinstanziierung).
 
 ### Einschränkungen Java-Record
 
 Ein Java-Record, der mit `DSLType` markiert ist, muss folgende Kriterien erfüllen:
 - alle Member des Records müssen mit `DSLTypeMember` markiert sein
-- die Datentypen aller Member müssen entweder Datentypen sein, die mit `@DSLType` markiert oder adaptiert sind, oder sich auf die `BuiltIn`-Datentypen zurückführen lassen (TODO: siehe Typsystem-Kapitel)
+- die Datentypen aller Member müssen entweder Datentypen sein, die mit `@DSLType` markiert oder adaptiert sind, oder sich auf die `BuiltIn`-Datentypen zurückführen lassen (siehe [Typsystem](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Typsystem))
 
-Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der des Records anlegen. Für weitere Details siehe (TODO: TypeInstanziierungs-Kapitel). 
+Falls diese Kriterien nicht erfüllt sind, kann der `TypeInstantiator` keine Instanzen der des Records anlegen. Für weitere Details (siehe  [Typinstanziierung](https://github.com/Programmiermethoden/Dungeon/wiki/DSL:-Interpretation-&-Laufzeit#typinstanziierung)). 
 
 ## Weitere Annotationen
 
