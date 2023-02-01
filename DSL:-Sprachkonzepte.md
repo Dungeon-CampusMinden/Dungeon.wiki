@@ -5,10 +5,14 @@
   - Warum ist das wichtig?
   - Wie sieht das in der DSL-Syntax aus?
 
-- Konzepte:
-  - Graphendefinition
-  - Definition von Entitäten im Dungeon
-  - Level-Konfig
-  - Taskdefinition
-  - Funktionsdefinition
-  - Propertydefinition (in vielen der anderen Konzepte enthalten & wichtig)
+## Graphendefinition
+
+## Propertydefinition
+
+## Entitätsdefinition
+
+## Level-Config
+
+## Taskdefinition
+
+## Funktionsdefinition
