@@ -6,7 +6,9 @@ Eine kurze Beschreibung wie der Workflow innerhalb des Projektes aussieht.
     - [DSL]
     - [API]
 - Issues sind passenden Label und Project-Boards zuzuordnen
-- Zu jedem Issue gehört implizit die Erstellung von Testfällen und das Anlegen/Uberarbeiten der Dokumentation. 
+- Der Scope von Issues sollte 17 SHK-Stunden nicht überschreiten, besser sind maximal 10 SHK Stunden
+- Issue-Beschreibungen sind mit dem Tag "#Time:" gefolgt vom geschätzten Aufwand abzuschließen
+- Zu jedem Issue gehört implizit die Erstellung von Testfällen und das Anlegen/Uberarbeiten der Dokumentation
 
 ## Branching und PR Strategie 
 - Der Name eines Branches beginnt mit den Kürzeln des Autoren gefolgt von einem `/` und dem Branchnamen
