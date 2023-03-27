@@ -9,7 +9,7 @@ Eine kurze Beschreibung wie der Workflow innerhalb des Projektes aussieht.
 - Der Scope von Issues sollte 17 SHK-Stunden nicht überschreiten, besser sind maximal 10 SHK Stunden
 - Issue-Beschreibungen sind mit dem Tag "#Time:" gefolgt vom geschätzten Aufwand abzuschließen
 - Zu jedem Issue gehört implizit die Erstellung von Testfällen und das Anlegen/Uberarbeiten der Dokumentation
-
+- Wenn die Arbeiten an einen Issue anfangen, wird der Status auf "In Progress" gesetzt. 
 ## Branching und PR Strategie 
 - Der Name eines Branches beginnt mit den Kürzeln des Autoren gefolgt von einem `/` und dem Branchnamen
 - Der Name eines PRs soll so formuliert sein, dass er machend ist (Anstelle von "Feature XYZ" "add Feature XYZ")
