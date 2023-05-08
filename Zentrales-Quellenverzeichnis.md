@@ -18,7 +18,7 @@ Ansonsten mit H3-Headern arbeiten und immer die Quelle, Autoren, Projekt/Paper N
 
 Gibt einen umfangreichen Überblick über das Autograding an deutschen Hochschulen und Universitäten. Es stellt einige aktuell eingesetzte Autograder vor und vergleicht diese.
 
-**Für die Einordnung von D2A in das Forschungs-/Entwicklungsgebiet der AutoGrader siehe [#619](https://github.com/Programmiermethoden/Dungeon/issues/619)**
+*Für die Einordnung von D2A in das Forschungs-/Entwicklungsgebiet der AutoGrader, siehe [#619](https://github.com/Programmiermethoden/Dungeon/issues/619)*
 
 ### AutoGrader
 
@@ -26,7 +26,7 @@ Gibt einen umfangreichen Überblick über das Autograding an deutschen Hochschul
 
 **[JGrade](https://github.com/tkutcher/jgrade)**, *Tim Kutcher*
 
-JGrade ist ein Tool zum automatischen Bewerten von JUnit-Tests, bietet aber auch eine Schnittstelle für Checkstyle und CLI-Tests. Im Vergleich zu anderen AutoGradern ist dieses Tool sehr simpel gehalten. Es wird seit drei Jahren nicht mehr aktiv weiterentwickelt.
+JGrade ist ein Tool zum automatischen Bewerten von JUnit-Tests, bietet aber auch eine Schnittstelle für Checkstyle und CLI-Tests. Im Vergleich zu anderen Autogradern ist dieses Tool sehr simpel gehalten. Es wird seit drei Jahren nicht mehr aktiv weiterentwickelt.
 
 **[Code FREAK: Automatisches Feedback für die Programmierausbildung](https://doi.org/10.5281/zenodo.5530450)**, *Felix Woelk und Henning Kasch, 2021, In: Die neue Hochschule, 2021-5, S. 28-31*
 
