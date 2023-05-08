@@ -11,3 +11,23 @@ Ansonsten mit H3-Headern arbeiten und immer die Quelle, Autoren, Projekt/Paper N
 
 
 ## Autograding
+
+### Allgemeines zu AutoGradern
+
+**[Automatisierte Bewertung in der Programmierausbildung](https://www.waxmann.com/automatisiertebewertung/)**, *Oliver J. Bott, Peter Fricke, Uta Priss, Michael Striewe (Hrsg.), 2017, Digitale Medien in der Hochschullehre, Band 6, ISBN 978-3-8309-3606-0*
+
+Gibt einen umfangreichen Überblick über das Autograding an deutschen Hochschulen und Universitäten. Es stellt einige aktuell eingesetzte Autograder vor und vergleicht diese.
+
+**Für die Einordnung von D2A in das Forschungs-/Entwicklungsgebiet der AutoGrader siehe [#619](https://github.com/Programmiermethoden/Dungeon/issues/619)**
+
+### AutoGrader
+
+*Für detailliertere Informationen, siehe [#598](https://github.com/Programmiermethoden/Dungeon/issues/598)*
+
+**[JGrade](https://github.com/tkutcher/jgrade)**, *Tim Kutcher*
+
+JGrade ist ein Tool zum automatischen Bewerten von JUnit-Tests, bietet aber auch eine Schnittstelle für Checkstyle und CLI-Tests. Im Vergleich zu anderen AutoGradern ist dieses Tool sehr simpel gehalten. Es wird seit drei Jahren nicht mehr aktiv weiterentwickelt.
+
+**[Code FREAK: Automatisches Feedback für die Programmierausbildung](https://doi.org/10.5281/zenodo.5530450)**, *Felix Woelk und Henning Kasch, 2021, In: Die neue Hochschule, 2021-5, S. 28-31*
+
+Web Tool zum Stellen und automatischen Testen von Programmieraufgaben von der FH Kiel. Es kann sowohl im Browser programmiert werden als auch die Evaluation der Abgabe wird serverseitig ausgeführt. Die Webanwendung spuckt dann schön aufbereitet die Rückmeldung aus. Es findet keine Benotung statt.
