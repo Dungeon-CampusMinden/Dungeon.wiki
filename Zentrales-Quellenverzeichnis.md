@@ -20,6 +20,12 @@ Gibt einen umfangreichen Überblick über das Autograding an deutschen Hochschul
 
 *Für die Einordnung von D2A in das Forschungs-/Entwicklungsgebiet der AutoGrader, siehe [#619](https://github.com/Programmiermethoden/Dungeon/issues/619)*
 
+
+**[Teaching Clean Code](https://www.ceur-ws.org/Vol-2066/isee2018paper06.pdf)**, Dietz, Manner, Harrer, Lenhard, 2018, ISEE 2018: 1st Workshop on Innovative Software Engineering Education @ SE18, Ulm, Germany (https://mediatum.ub.tum.de/1428241)
+
+Allgemein: Google Scholar "Teaching Clean Code": https://scholar.google.de/scholar?q=related:Y3CjdfUuTXAJ:scholar.google.com/&scioq=teaching+clean+code&hl=en&as_sdt=0,5
+
+
 ### AutoGrader
 
 *Für detailliertere Informationen, siehe [#598](https://github.com/Programmiermethoden/Dungeon/issues/598)*
