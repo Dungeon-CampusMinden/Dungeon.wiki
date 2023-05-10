@@ -26,7 +26,11 @@ Ein zentrales Verzeichnis für Workshops, Konferenzen und Journals, die thematis
   - Konferenz: 19. März 2023
 
 ## Gamification
-
+- [Startplay-Conference](https://startplay-conference.com)
+  - Einreichfrist: Paper: 31.05.2023 oder Poster: 31.07.2023
+  - Konferenz: 28.09.2023 Wuppertal
+  - Kosten: 75€
+19
 ## DSL
 
 ## Autograding
