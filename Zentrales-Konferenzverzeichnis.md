@@ -22,7 +22,7 @@ Ein zentrales Verzeichnis für Workshops, Konferenzen und Journals, die thematis
   - Konferenz: 20.-22. September 2023
 
 - [DELFI](https://delfi-tagung.de/delfi-2023/call-for-papers) (Deutschland) (h-Index: Nichts gefunden)
-  - Einreichfrist: 11.-14. September 2023
+  - Einreichfrist: 11.-14. September 2022
   - Konferenz: 19. März 2023
 
 ## Gamification
