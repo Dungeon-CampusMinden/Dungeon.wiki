@@ -22,6 +22,8 @@
 | amd64 | Kubuntu 21.10 | Temurin 17 (LTS) / Adoptium                                         | [URL](https://adoptium.net/)                                           | 2      |
 | amd64 | Pop-OS! 21.10 | OpenJDK 17.0.2                                                      | Paketquelle                                                            | 1      |
 
+incl. aller 32Bit JDKs.
+
 1:
 
 ```
