@@ -2,4 +2,10 @@ Welcome to the Dungeon wiki!
 
 
 Das folgende Diagramm zeigt die aktuelle Projektplanung auf Meilenstein-Ebene. 
-![Projektplan](https://user-images.githubusercontent.com/32962412/236146876-4faf4af6-f0fc-4a6e-965c-d5f9be097b0f.png)
+
+Bis zum offiziellen Projektende:
+
+![image](https://github.com/Programmiermethoden/Dungeon/assets/32962412/cceae073-d92f-4e95-8292-150039feca44)
+
+Verlängerung:
+![image](https://github.com/Programmiermethoden/Dungeon/assets/32962412/4cb3197c-b644-48f3-a0c1-f1805650cab2)
