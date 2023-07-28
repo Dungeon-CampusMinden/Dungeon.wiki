@@ -4,7 +4,7 @@ Eine kurze Beschreibung, wie der Workflow innerhalb des Projektes aussieht.
 - Issues sind im Namen einem Präfix zuzuordnen
     - [GAME]
     - [DSL]
-    - [API]
+    - [DUNGEON]
 - Issues sind passenden Labels und Project-Boards zuzuordnen.
 - Der Scope von Issues sollte 17 SHK-Stunden nicht überschreiten, besser sind maximal 10 SHK-Stunden.
 - Issue-Beschreibungen sind mit dem Tag "#Time:" gefolgt vom geschätzten Aufwand abzuschließen.
@@ -24,7 +24,6 @@ Eine kurze Beschreibung, wie der Workflow innerhalb des Projektes aussieht.
 ## Review-Schleife
 - Verwendung von GitHub Codeowners zur klaren Zuordnung von Zuständigkeitsbereichen. Weitere Details finden Sie unter: https://github.com/Programmiermethoden/Dungeon/pull/482.
 - Deaktivierung der GitHub-Einstellung, die es dem letzten Committer untersagt, ein (für einen Merge gültiges) Review zu erstellen. Dadurch können kleine Änderungen an PRs der SHKs von den WiMIs selbst durchgeführt werden.
-- Sonderregel für @malt-r's PRs: @cagix oder @bcg7 reviewen oder der PR wird nach 2 Tagen "blind" gemerged.
 
 ## SHK-Review-Verfahren
 - Erstes Review durch SHK.
