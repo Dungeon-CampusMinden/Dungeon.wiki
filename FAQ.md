@@ -31,3 +31,11 @@ Clonen Sie zuerst das [pm-dungeon](https://github.com/Programmiermethoden/pm-dun
 ### Problem: Dungeon und M1 Mac
 
 Das Dungeon funktioniert inzwischen auch auf M1 Macs.
+
+### Problem: Dungeon lässt sich auf MacOS nicht in der IDE starten
+
+Damit das Dungeon auf macOS gestartet werden kann, muss die JVM mit dem Parameter `-XstartOnFirstThread` ausgeführt werden.
+Dies lässt sich in der jeweiligen IDE konfigurieren.
+- [IntelliJ](https://www.jetbrains.com/help/idea/run-debug-configuration-java-application.html)
+
+
